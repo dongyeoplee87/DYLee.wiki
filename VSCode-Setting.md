@@ -1,8 +1,18 @@
 # Setting guide for VSCode
-## * Setting
-### * Key
-{expand}
-### * Extensions
+## Setting
+### Key
+#### **'keybindings.json'**
+```json
+    {
+        "key": "ctrl+tab",
+        "command": "workbench.action.nextEditorInGroup"
+    },
+    {
+        "key": "ctrl+shift+tab",
+        "command": "workbench.action.previousEditorInGroup"
+    }
+```
+### Extensions
 * Git graph
 * Remote - SSH
 * PlantUML
