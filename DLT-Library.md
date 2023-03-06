@@ -9,4 +9,4 @@ DLT_LOG(con_exa1, DLT_LOG_INFO, DLT_STRING("Hello world!"));
 ```
 
 ## Code detail
-* [[Register application|Register-application]]
+* [[Register application|DLT-Register-application]]
