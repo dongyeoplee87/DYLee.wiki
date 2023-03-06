@@ -1,6 +1,9 @@
-Welcome to the DYLee wiki!
+# Welcome to the DYLee wiki!
 
-Contents
+## Contents
 * [VSCode Setting](https://github.com/dongyeoplee87/DYLee/wiki/VSCode-Setting)
 * PlantUML
 * C++ Study
+
+## External link
+* [Github wiki guide](https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis)
