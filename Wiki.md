@@ -1,0 +1,13 @@
+# Wiki Markup 문법
+
+* #를 붙일수록 하위 단계가 됨 : ###H3
+* 기울여쓰기 : *Italic*
+* 굵은글씨 : **Bold**
+* 취소선 : ~~Strikethrough~~
+* 인용문 : >Blockquotes
+* 코드블럭 : ```Codeblock```
+    * 첫번째 줄 뒤에 언어이름 적으면 해당 syntax를 따라 감 (ex. ```javascript)
+* 줄바꿈 : <br>
+
+
+
