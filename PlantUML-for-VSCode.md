@@ -1,6 +1,5 @@
-# PlantUML for VSCode
 
-## How to setting
+# How to setting
 1. Download extensions : 
 [Link](https://marketplace.visualstudio.com/items?itemName=jebbs.plantuml)
 2. Make simple example <br>
