@@ -1,7 +1,7 @@
 # Welcome to the DYLee wiki!
 
 ## Contents
-* [[VSCode Setting|VSCode-Setting]]
+* [[VSCode Setting|My-VSCode]]
 * PlantUML
 * C++ Study
 * [[DLT Study|DLT-Study]]
