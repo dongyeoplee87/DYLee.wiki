@@ -11,3 +11,4 @@ DLT_LOG(con_exa1, DLT_LOG_INFO, DLT_STRING("Hello world!"));
 
 ## Code detail
 * [[Register application|DLT-Register-application]]
+* [[Register context|DLT-Register-Context]]
