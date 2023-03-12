@@ -1,4 +1,4 @@
-# Original link : (github)[https://github.com/COVESA/dlt-daemon/blob/master/doc/dlt_for_developers.md#how-to-dlt-for-developers]
+# Original link : [github](https://github.com/COVESA/dlt-daemon/blob/master/doc/dlt_for_developers.md#how-to-dlt-for-developers)
 # Summary
 ## How to use
 ```make
