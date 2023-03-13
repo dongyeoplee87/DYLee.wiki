@@ -28,11 +28,13 @@ int main()
 }
 ```
 
-## General rules for logging
+## General rules for logging / DLT
 * Logging은 Error case에 집중
 * 너무 잦은 호출은 지양 : 잦은 주기로 monitoring 해야 하는 경우 critical한 상황에서만 로깅
 * 여러 줄의 잦은 메세지 보다 한 줄의 긴 로그가 더 좋음 (DLT header = 20 bytes)
 * 로그로 이상한 짓(ASCII art, graph) 금지
+* child process에서 실행시키지 말 것
+    - [[Async-signal-safe functions|Async-signal-safe-functions]]이 아니기 떄문
 
 ## Log level
 ### Type of log level
