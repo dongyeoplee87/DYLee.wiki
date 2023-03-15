@@ -46,12 +46,12 @@ int main()
 * DLT_LOG_VERBOSE : verbose debugging information
 
 ### Setting log level
-* dlt-daemon side : *ContextLogLevel* in /etc/dlt.conf
+* dlt-daemon side : ``ContextLogLevel`` in ``/etc/dlt.conf``
     * Context가 등록 될 때 적용 됨
-* 환경변수 *DLT_INITIAL_LOG_LEVEL*
+* 환경변수 ``DLT_INITIAL_LOG_LEVEL``
     * application당 default log level 설정 가능 : [github](https://github.com/COVESA/dlt-daemon/blob/master/doc/dlt_for_developers.md#initial-log-level)
 * APP 본인이 등록
-    - *DLT_REGISTER_CONTEXT_LL_TS()* macro 사용 가능
+    - ``DLT_REGISTER_CONTEXT_LL_TS(...)`` macro 사용 가능
 * DLT viewer같은 client가 runtime중 변경 가능
 
 ## DLT Library runtime configuration
@@ -62,8 +62,13 @@ int main()
 * Library buffer size
     - 처음엔 최소 크기로 초기화 되는데 필요에 따라 최대 크기까지 설정 됨
     - DLT Daemon으로 flush되면 다시 최소 크기로 변경 됨
-    - *DLT_USER_BUFFER_MIN / DLT_USER_BUFFER_MAX / DLT_USER_BUFFER_STEP*
+    - ``DLT_USER_BUFFER_MIN / DLT_USER_BUFFER_MAX / DLT_USER_BUFFER_STEP``
 
+## DLT API Usage
+* Application register 전에 로그를 보내면 loss날 수 있으니 최대한 빨리 호출하도록 가이드
+* App/Context register 함수는 async함
+* Context는 하나의 c/cpp file에 ``DLT_DECLARE_CONTEXT(...)``로 선언
+* 다른 파일에서 선언된 context를 가져오려면 ``DLT_IMPORT_CONTEXT(...)``
 
 
  
