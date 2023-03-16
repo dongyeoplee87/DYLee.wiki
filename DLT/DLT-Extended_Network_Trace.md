@@ -1,9 +1,43 @@
+# DLT Network Trace
+
+Network message도 보낼 수 있음. Header의 ptr와 size, Payload의 ptr과 size가 필요
+
+```
+/**
+ * Definitions for  dlt_user_trace_network/DLT_TRACE_NETWORK()
+ * as defined in the DLT protocol
+ */
+typedef enum
+{
+    DLT_NW_TRACE_IPC = 0x01,                /**< Interprocess communication */
+    DLT_NW_TRACE_CAN = 0x02,                /**< Controller Area Network Bus */
+    DLT_NW_TRACE_FLEXRAY = 0x03,            /**< Flexray Bus */
+    DLT_NW_TRACE_MOST = 0x04,               /**< Media Oriented System Transport Bus */
+    DLT_NW_TRACE_RESERVED0 = 0x05,
+    DLT_NW_TRACE_RESERVED1 = 0x06,
+    DLT_NW_TRACE_RESERVED2 = 0x07,
+    DLT_NW_TRACE_USER_DEFINED0 = 0x08,
+    DLT_NW_TRACE_USER_DEFINED1 = 0x09,
+    DLT_NW_TRACE_USER_DEFINED2 = 0x0A,
+    DLT_NW_TRACE_USER_DEFINED3 = 0x0B,
+    DLT_NW_TRACE_USER_DEFINED4 = 0x0C,
+    DLT_NW_TRACE_USER_DEFINED5 = 0x0D,
+    DLT_NW_TRACE_USER_DEFINED6 = 0x0E,
+    DLT_NW_TRACE_RESEND = 0x0F,             /**< Mark a resend */
+    DLT_NW_TRACE_MAX                        /**< maximum value, used for range check */
+} DltNetworkTraceType;
+```
+
+DLT_TRACE_NETWORK(mycontext, DLT_NW_TRACE_CAN, headerlen, header, payloadlen, payload);
+Note that when DLT_NETWORK_TRACE_ENABLE is disabled, the mqueue.h will not be included.
+
 # DLT Extended Network Trace
 
 - [github](https://github.com/COVESA/dlt-daemon/blob/master/doc/dlt_extended_network_trace.md)
 
 ## Introduction
 
+Network message를 보내고 싶은데 메세지가 [DLT_USER_BUF_MAX_SIZE](https://github.com/COVESA/dlt-daemon/blob/master/src/lib/dlt_user.c#L846) Byte를 넘는다면 더 작은 단위로 세분화 할 필요가 있음.
 Extended network trace는 user에게 *DLT 최대 크기를 초과하는 메세지*를 보내거나 자를 수 있게 해 줌
 
 활성화 시 아래 함수를 통해 사용 가능
@@ -29,15 +63,6 @@ Extended network trace는 user에게 *DLT 최대 크기를 초과하는 메세�
 
 ` int dlt_user_trace_network_truncated(DltContext *handle, DltNetworkTraceType nw_trace_type, uint16_t header_len, void *header, uint16_t payload_len, void *payload, int allow_truncate) `
 
-- Packet의 format
-
-Value | Description | Type
-:--- | :--- | :---
-NWTR | Package identifier | STRING
-header | nw_trace header and it's length | RAW
-size | Original size of the message | UINT
-payload | The truncated nw_trace payload | RAW
-
 ## Segmented messages
 
 User는 아래의 비동기 함수를 통해 segmented message를 보냄
@@ -46,36 +71,4 @@ User는 아래의 비동기 함수를 통해 segmented message를 보냄
 
 비동기 함수이기 때문에 thread를 실행시키고 즉시 return함
 
-
-## Segmented start packet
-
-The first packet in the stream is the header:
-
-Value | Description | Type
-:--- | :--- | :---
-NWST | Package identifier | STRING
-streamhandle | Unique identifier for all packages in the stream | UINT
-header | nw_trace header and it's length | RAW
-payloadsize | Size of the complete payload in this stream | UINT
-segmentcount | Number of segments to follow | UINT
-segmentlen | Size of one segment | UINT
-
-## Data segment
-
-After the header, follows a stream of data segments.
-
-Value | Description | Type
-:--- | :--- | :---
-NWCH | Package identifier | STRING
-streamhandle | Unique identifier for all packages in the stream | UINT
-sequence | Sequence number of this segment | UINT
-data | One segment of the original nw_trace | RAW
-
-## End packet
-
-After all the segments have been sent, an End identifier is sent.
-
-Value | Description | Type
-:--- | :--- | :---
-NWEN | Package identifier | STRING
-streamhandle | Unique identifier for all packages in the stream | UINT
+![Segment](https://github.com/dongyeoplee87/DYLee/blob/master/PlantUML/DLT/%5BSCENE%5DDLT_NETWORK_TRACE_ENABLE.png)

@@ -8,6 +8,7 @@
 * DLT Daemon
 
 ## DLT Features
+* [[Verbose vs Non-verbose|DLT-Verbose_NonVerbose]]
 * Build options
     - [offical document](https://github.com/COVESA/dlt-daemon/blob/master/doc/dlt_build_options.md)
 * LogStorage
