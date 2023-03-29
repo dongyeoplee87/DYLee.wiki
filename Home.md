@@ -4,7 +4,7 @@
 * [[Wiki|Wiki]]
 * [[VSCode Setting|My-VSCode]]
 * [[UML|UML]]
-* [[C++ Study|C++-Study]]
+* [[Algorithm Study|Algorithm]]
 * [[Linux Study|Linux-Study]]
 * [[DLT Study|DLT-Study]]
 * [[Other Study|Other-Study]]
