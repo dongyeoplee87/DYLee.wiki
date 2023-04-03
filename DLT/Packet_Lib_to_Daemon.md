@@ -10,12 +10,13 @@ ret = dlt_user_log_out3(dlt_user.dlt_log_handle,
                                     log->buffer, log->size);
 ```
 
+
 Example (Dump packet : network truncated)
 ```bash
 ***********************************************************
 Packet DltUserHeader size[8] DltMessageHeader size[26] LogSize[1390]
 Packet DltUserHeader.pattern :
-[0x44[D] 0x45[E] 0x46[F] 0x47[G] . Message 0x1[1] // Message 1 : dlt_daemon_process_user_message_log[^1]
+[0x44[D] 0x45[E] 0x46[F] 0x47[G] . Message 0x1[1] // Message 1 : dlt_daemon_process_user_message_log. [^1]
 ***********************************************************
 DltHeader dump start
 [0]0x3d (=)     // DltStandardHeader.htyp [More SourceCode](https://github.com/COVESA/dlt-daemon/blob/master/include/dlt/dlt_common.h#L253)
@@ -64,7 +65,6 @@ DltPayload dump start
 [1389]3e(>)
 ***********************************************************
 ```
-[^1]: [`SourceCode`](https://github.com/COVESA/dlt-daemon/blob/master/src/daemon/dlt-daemon.c#L2535)
 
 ## DltUserHeader
 ```cpp
@@ -145,3 +145,5 @@ typedef struct
 } DLT_PACKED DltExtendedHeader;
 ```
 
+
+[^1]: [`SourceCode`](https://github.com/COVESA/dlt-daemon/blob/master/src/daemon/dlt-daemon.c#L2535)
