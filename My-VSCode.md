@@ -17,4 +17,5 @@
 * Remote - SSH
 * PlantUML
 * Graphviz
+* Markdown PDF
 * (ToDo) trailing white space
