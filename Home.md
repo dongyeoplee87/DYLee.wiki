@@ -8,6 +8,7 @@
 * [[Linux Study|Linux-Study]]
 * [[DLT Study|DLT-Study]]
 * [[Other Study|Other-Study]]
+* [[Embedded Study|Embedded]]
 
 ## External link
 * [Github wiki guide](https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis)

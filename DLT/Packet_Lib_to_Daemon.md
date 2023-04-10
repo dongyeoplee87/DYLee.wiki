@@ -1,6 +1,7 @@
 # Packet 분석
 
 ## Data 보내는 부분
+### Source code
 * dlt_user_log_send_log(DltContextData *log, int mtype)
 ```cpp
 ret = dlt_user_log_out3(dlt_user.dlt_log_handle,
@@ -11,7 +12,7 @@ ret = dlt_user_log_out3(dlt_user.dlt_log_handle,
 ```
 
 
-Example (Dump packet : network truncated)
+### Sample output (Dump packet : network truncated)
 ```bash
 ***********************************************************
 Packet DltUserHeader size[8] DltMessageHeader size[26] LogSize[1390]
@@ -19,7 +20,7 @@ Packet DltUserHeader.pattern :
 [0x44[D] 0x45[E] 0x46[F] 0x47[G] . Message 0x1[1] // Message 1 : dlt_daemon_process_user_message_log. [^1]
 ***********************************************************
 DltHeader dump start
-[0]0x3d (=)     // DltStandardHeader.htyp [More SourceCode](https://github.com/COVESA/dlt-daemon/blob/master/include/dlt/dlt_common.h#L253)
+[0]0x3d (=)     // DltStandardHeader.htyp (Header type)
 [1]0x2 ()       // DltStandardHeader.mcnt (DLT MessageCounter)
 [2]0x5 ()       // DltStandardHeader.len (0x0588 = 1416 = 26(DltMessageHeader) + 1390(LogSize))
 [3]0x88 (▒)
@@ -27,7 +28,7 @@ DltHeader dump start
 [5]0x43 (C)
 [6]0x55 (U)
 [7]0x31 (1)
-[8]0x0 ()       // DltStandardHeaderExtra.seid (Session number = getpid()) [SourceCode](https://github.com/COVESA/dlt-daemon/blob/master/src/lib/dlt_user.c#L3989)
+[8]0x0 ()       // DltStandardHeaderExtra.seid (Session number = getpid())
 [9]0x0 ()
 [10]0x5a (Z)
 [11]0xe ()
@@ -35,8 +36,8 @@ DltHeader dump start
 [13]0xea (▒)
 [14]0xd2 (▒)
 [15]0x82 (▒)
-[16]0x15 ()     // DltExtenedHeader.msin (Message info. log or networktrace, loglevel, tracestatus...) [SourceCode](https://github.com/COVESA/dlt-daemon/blob/master/src/lib/dlt_user.c#L3930)
-[17]0x4 ()      // DltExtenedHeader.noar (Number of arguments. ex) truncated = STRING("NWTR") + HEADER + PAYLOADSIZE + PAYLOAD) [SourceCode](https://github.com/COVESA/dlt-daemon/blob/master/src/lib/dlt_user.c#L3411)
+[16]0x15 ()     // DltExtenedHeader.msin (Message info. log or networktrace, loglevel, tracestatus...)
+[17]0x4 ()      // DltExtenedHeader.noar (Number of arguments. ex) truncated = STRING("NWTR") + HEADER + PAYLOADSIZE + PAYLOAD)
 [18]0x45 (E)    // DltExtendedHeader.apid[4]
 [19]0x58 (X)
 [20]0x41 (A)
@@ -47,7 +48,7 @@ DltHeader dump start
 [25]0x0 ()
 ***********************************************************
 DltPayload dump start
-[0]0()          // #define DLT_TYPE_INFO_STRG 0x00000200 /**< String */. [SourceCode](https://github.com/COVESA/dlt-daemon/blob/master/include/dlt/dlt_protocol.h#L155)
+[0]0()          // #define DLT_TYPE_INFO_STRG 0x00000200 /**< String */
 [1]2()
 [2]0()
 [3]0()
@@ -65,6 +66,12 @@ DltPayload dump start
 [1389]3e(>)
 ***********************************************************
 ```
+### External link</br>
+[DltStandardHeader.htyp](https://github.com/COVESA/dlt-daemon/blob/master/include/dlt/dlt_common.h#L253)</br>
+[DltStandardHeaderExtra.seid](https://github.com/COVESA/dlt-daemon/blob/master/src/lib/dlt_user.c#L3989)</br>
+[DltExtenedHeader.msin](https://github.com/COVESA/dlt-daemon/blob/master/src/lib/dlt_user.c#L3930)</br>
+[DltExtenedHeader.noar](https://github.com/COVESA/dlt-daemon/blob/master/src/lib/dlt_user.c#L3411)</br>
+[DLT_TYPE_INFO_STRG](https://github.com/COVESA/dlt-daemon/blob/master/include/dlt/dlt_protocol.h#L155)</br>
 
 ## DltUserHeader
 ```cpp
@@ -144,6 +151,3 @@ typedef struct
     char ctid[DLT_ID_SIZE];    /**< context id */
 } DLT_PACKED DltExtendedHeader;
 ```
-
-
-[^1]: [`SourceCode`](https://github.com/COVESA/dlt-daemon/blob/master/src/daemon/dlt-daemon.c#L2535)

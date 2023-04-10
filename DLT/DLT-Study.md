@@ -1,5 +1,8 @@
 # DLT Study main page!
 
+## How to use DLT
+* [[Setup DLT Daemon|DLT-Setup_DLT-daemon]]
+
 ## DLT Document
 * [[DLT for developer|DLT-for-developer]]
 
