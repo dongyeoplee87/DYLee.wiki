@@ -2,8 +2,8 @@
 
 ## Contents
 * [[Wiki|Wiki]]
-* [[Design|Design]]
-* [[Guidelines|Guidelines]]
+* [[SW Design|Design]]
+* [[Coding Guidelines|Guidelines]]
 * [[Algorithm Study|Algorithm]]
 * [[Embedded Linux|Embedded-Linux]]
 
